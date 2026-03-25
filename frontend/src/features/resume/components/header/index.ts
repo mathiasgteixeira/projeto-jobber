@@ -1,0 +1,1 @@
+export { ResumeHeader } from './header'

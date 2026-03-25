@@ -1,0 +1,28 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`UserDropdownMenu should match snapshot 1`] = `
+<div>
+  <button
+    aria-expanded="false"
+    aria-haspopup="menu"
+    class="outline-none rounded-full"
+    data-slot="dropdown-menu-trigger"
+    data-state="closed"
+    data-testid="UserDropdownMenuComponent"
+    id="radix-_r_0_"
+    type="button"
+  >
+    <span
+      class="relative flex size-10 shrink-0 overflow-hidden rounded-full cursor-pointer hover:opacity-90 transition-opacity h-10 w-10 bg-primary"
+      data-slot="avatar"
+    >
+      <span
+        class="flex size-full items-center justify-center rounded-full bg-primary text-white"
+        data-slot="avatar-fallback"
+      >
+        JS
+      </span>
+    </span>
+  </button>
+</div>
+`;

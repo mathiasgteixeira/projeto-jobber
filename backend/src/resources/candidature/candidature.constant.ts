@@ -1,0 +1,2 @@
+export const MIN_PROPOSABLE_PRICE = 0.01;
+export const MAX_PROPOSABLE_PRICE = 100000;

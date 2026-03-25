@@ -1,0 +1,5 @@
+export { ProfileContent } from './profile-info/profile-content'
+export { EditProfileForm, EditProfileContent } from './edit-profile'
+export { HeaderWithAvatar } from './profile-info/header-with-avatar'
+export { PersonalInformation } from './profile-info/personal-information'
+export { ActionsSection } from './profile-info/actions-section'

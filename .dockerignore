@@ -1,0 +1,17 @@
+**/node_modules/
+**/.git
+**/README.md
+**/LICENSE
+**/.vscode
+**/npm-debug.log
+**/coverage
+**/.env
+**/.editorconfig
+**/.aws
+**/dist
+**/build
+**/.DS_Store
+**/*.log
+**/*.tmp
+**/.cache
+**/docs

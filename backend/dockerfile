@@ -1,0 +1,54 @@
+# Estágio de desenvolvimento
+FROM node:20.20-slim AS development
+
+WORKDIR /app
+ENV NODE_ENV=development
+
+RUN apt-get update -y && apt-get install -y openssl
+
+COPY package*.json ./
+RUN npm install
+
+EXPOSE 4444
+
+COPY ./docker-entrypoint.sh ./docker-entrypoint.sh
+RUN chmod +x ./docker-entrypoint.sh
+
+ENTRYPOINT ["./docker-entrypoint.sh"]
+
+# Estágio de construção da aplicação
+FROM node:20.20 AS build
+
+WORKDIR /appbuild
+
+COPY package.json .
+COPY package-lock.json .
+COPY tsconfig.json .
+COPY ./src ./src
+COPY ./prisma ./prisma
+
+RUN npm ci
+RUN npm run build
+
+# Estágio de execução da aplicação
+FROM node:20.20-slim AS production
+
+WORKDIR /app
+ENV NODE_ENV=production
+
+RUN apt-get update -y
+RUN apt-get install -y openssl
+
+COPY package.json .
+COPY package-lock.json .
+COPY ./prisma ./prisma
+COPY --from=build /appbuild/dist ./dist
+
+RUN npm ci --omit=dev
+
+EXPOSE 4444
+
+COPY ./docker-entrypoint.sh ./docker-entrypoint.sh
+RUN chmod +x ./docker-entrypoint.sh
+
+ENTRYPOINT ["./docker-entrypoint.sh"]

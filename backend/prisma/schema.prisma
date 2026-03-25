@@ -1,0 +1,204 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String        @id @default(uuid()) @db.Char(36)
+  name             String        @db.VarChar(100)
+  cpf              String        @unique @db.Char(11)
+  email            String        @unique @db.VarChar(100)
+  password         String        @db.Char(60)
+  phone            String        @db.VarChar(25)
+  birthDate        DateTime      @db.Date
+  avatarUrl        String?
+  type             TypeUser      @default(USER)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  address          Address?
+  candidatures     Candidature[]
+  experiences      ProfessionalExperience[]
+  servicesCreated  Service[]     @relation("ServicesCreated")
+  servicesSelected Service[]     @relation("ServicesSelected")
+  avg_rating       Decimal       @default(0) @db.Decimal(3, 1)
+  rating_count     Int           @default(0)
+  reviews          Review[]
+  chatMessages     ChatMessage[]
+
+  @@index([email])
+}
+
+model Address {
+  id          String   @id @default(uuid()) @db.Char(36)
+  country     String   @default("Brasil")
+  cep         String   @db.Char(20)
+  number      Int
+  publicPlace String
+  complement  String?
+  district    String
+  city        String
+  state       String   @db.Char(2)
+  userId      String   @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id])
+}
+
+model TypeService {
+  id       String    @id @default(uuid()) @db.Char(36)
+  name     String    @unique
+  label    String
+  services Service[]
+}
+
+model Service {
+  id             String          @id @default(uuid()) @db.Char(36)
+  title          String
+  description    String          @db.Text
+  status         StatusType      @default(OPEN)
+  price          Decimal         @db.Decimal(10, 2)
+  startDate      DateTime
+  endDate        DateTime?
+  isRemote       Boolean         @default(false)
+  creatorId      String
+  typeServiceId  String
+  selectedUserId String?
+  jobberFinishedAt DateTime?
+  contractorFinishedAt DateTime?
+  completedAt    DateTime?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  candidatures   Candidature[]
+  reviews        Review[]
+  chatMessages   ChatMessage[]
+  creator        User            @relation("ServicesCreated", fields: [creatorId], references: [id])
+  selectedUser   User?           @relation("ServicesSelected", fields: [selectedUserId], references: [id])
+  typeService    TypeService     @relation(fields: [typeServiceId], references: [id])
+  address        ServiceAddress?
+
+  @@index([creatorId], map: "Service_creatorId_fkey")
+  @@index([selectedUserId], map: "Service_selectedUserId_fkey")
+  @@index([typeServiceId], map: "Service_typeServiceId_fkey")
+}
+
+model ServiceAddress {
+  id          String   @id @default(uuid()) @db.Char(36)
+  country     String   @default("Brasil")
+  cep         String   @db.Char(20)
+  number      Int
+  publicPlace String
+  complement  String?
+  district    String
+  city        String
+  state       String   @db.Char(2)
+  serviceId   String   @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  service     Service  @relation(fields: [serviceId], references: [id])
+}
+
+model Candidature {
+  id                     String            @id @default(uuid()) @db.Char(36)
+  status                 CandidatureStatus @default(PENDING)
+  proposedPrice          Float
+  proposedCompletionDate DateTime?
+  userId                 String
+  serviceId              String
+  createdAt              DateTime          @default(now())
+  updatedAt              DateTime          @updatedAt
+  service                Service           @relation(fields: [serviceId], references: [id])
+  user                   User              @relation(fields: [userId], references: [id])
+
+  @@unique([userId, serviceId])
+  @@index([serviceId], map: "Candidature_serviceId_fkey")
+}
+
+model ProfessionalExperience {
+  id          String      @id @default(uuid()) @db.Char(36)
+  company     String
+  location    String?
+  position    String
+  startDate   DateTime    @db.Date
+  endDate     DateTime?   @db.Date
+  isCurrent   Boolean     @default(false)
+  description String?     @db.Text
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([userId])
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid()) @db.Char(36)
+  content   String   @db.Text
+  senderId  String   @db.Char(36)
+  serviceId String   @db.Char(36)
+  createdAt DateTime @default(now())
+
+  sender    User     @relation(fields: [senderId], references: [id])
+  service   Service  @relation(fields: [serviceId], references: [id])
+
+  @@index([serviceId, createdAt])
+  @@index([senderId])
+}
+
+enum TypeUser {
+  ADMIN
+  USER
+}
+
+enum StatusType {
+  OPEN
+  IN_PROGRESS
+  WAITING_APPROVAL
+  COMPLETED
+}
+
+enum CandidatureStatus {
+  PENDING
+  SELECTED
+  REJECTED
+}
+
+enum ReviewRole {
+  JOBBER
+  CONTRACTOR
+  NEUTRAL
+}
+
+enum ReviewSentiment {
+  POSITIVE
+  NEGATIVE
+}
+
+model Review {
+  id         String      @id @default(uuid()) @db.Char(36)
+  reviewerId String
+  serviceId  String
+  stars      Int         @db.UnsignedTinyInt
+  reviewer   User        @relation(fields: [reviewerId], references: [id])
+  service    Service     @relation(fields: [serviceId], references: [id])
+  tags       ReviewTag[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@unique([reviewerId, serviceId])
+}
+
+model ReviewTag {
+  id        String          @id @default(uuid()) @db.Char(36)
+  name      String          @unique
+  label     String
+  role      ReviewRole      @default(NEUTRAL)
+  sentiment ReviewSentiment
+  reviews   Review[]
+
+  @@index([name])
+}

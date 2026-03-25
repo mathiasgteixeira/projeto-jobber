@@ -1,0 +1,1 @@
+export { ModalServiceCategory } from './category'

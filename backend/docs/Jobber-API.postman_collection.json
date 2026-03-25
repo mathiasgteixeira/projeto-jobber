@@ -1,0 +1,322 @@
+{
+  "info": {
+    "name": "Jobber API",
+    "description": "Collection da API Jobber - backend. Use a variável `baseUrl` (ex: http://localhost:4444).\n\n**Fluxo recomendado:**\n1. Executar **Auth > Login** para obter sessão (cookie).\n2. Requisições em Users/me, Candidatures etc. usam a sessão automaticamente.\n3. Para criar serviço: primeiro GET Type Services e GET ou POST Users para obter IDs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4444" },
+    { "key": "userId", "value": "" },
+    { "key": "serviceId", "value": "" },
+    { "key": "typeServiceId", "value": "" },
+    { "key": "addressId", "value": "" },
+    { "key": "candidatureId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"usuario@email.com\",\n  \"password\": \"senha12345\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/auth/login",
+            "description": "Faz login e define a sessão (cookie). Execute antes de rotas protegidas."
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/auth/logout",
+            "description": "Encerra a sessão."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Criar usuário",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Maria Silva\",\n  \"cpf\": \"12345678901\",\n  \"email\": \"maria.silva@email.com\",\n  \"password\": \"senha12345\",\n  \"phone\": \"92999999999\",\n  \"birthDate\": \"15/03/1990\",\n  \"type\": \"USER\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/users",
+            "description": "CPF 11 dígitos, phone 10-11 dígitos, birthDate DD/MM/YYYY. type: USER ou ADMIN."
+          }
+        },
+        {
+          "name": "Me (perfil)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/users/me",
+            "description": "Requer sessão (faça Login antes)."
+          }
+        },
+        {
+          "name": "Atualizar Me",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"92988887777\",\n  \"avatarUrl\": \"https://exemplo.com/avatar.png\",\n  \"password\": \"novaSenha123\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/users/me",
+            "description": "Requer sessão. Envie apenas os campos que deseja alterar."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Address",
+      "item": [
+        {
+          "name": "Criar endereço",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"country\": \"Brasil\",\n  \"cep\": \"69000000\",\n  \"number\": 100,\n  \"publicPlace\": \"Rua Exemplo\",\n  \"complement\": \"Apto 101\",\n  \"district\": \"Centro\",\n  \"city\": \"Manaus\",\n  \"state\": \"AM\",\n  \"userId\": \"{{userId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/address",
+            "description": "state: 2 letras (ex: AM). userId = ID do usuário."
+          }
+        },
+        {
+          "name": "Buscar endereço por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/address/{{addressId}}"
+          }
+        },
+        {
+          "name": "Atualizar endereço",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"country\": \"Brasil\",\n  \"cep\": \"69000100\",\n  \"number\": 200,\n  \"publicPlace\": \"Av. Nova\",\n  \"complement\": null,\n  \"district\": \"Adrianópolis\",\n  \"city\": \"Manaus\",\n  \"state\": \"AM\",\n  \"userId\": \"{{userId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/address/{{addressId}}"
+          }
+        },
+        {
+          "name": "Deletar endereço",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/v1/address/{{addressId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Type Services",
+      "item": [
+        {
+          "name": "Listar tipos de serviço",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/type-services",
+            "description": "Use o id retornado em typeServiceId ao criar/atualizar Service."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Service",
+      "item": [
+        {
+          "name": "Listar serviços",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/service",
+            "description": "Lista todos os serviços."
+          }
+        },
+        {
+          "name": "Buscar serviço por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/service/{{serviceId}}"
+          }
+        },
+        {
+          "name": "Criar serviço",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Encanamento residencial\",\n  \"description\": \"Troca de tubulação e reparos em banheiro e cozinha.\",\n  \"price\": 350.00,\n  \"startDate\": \"2025-03-01T08:00:00.000Z\",\n  \"endDate\": null,\n  \"creatorId\": \"{{userId}}\",\n  \"typeServiceId\": \"{{typeServiceId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/service",
+            "description": "Obtenha creatorId (usuário) e typeServiceId (GET type-services) antes."
+          }
+        },
+        {
+          "name": "Atualizar serviço",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Novo título\",\n  \"description\": \"Nova descrição\",\n  \"price\": 400.00\n}"
+            },
+            "url": "{{baseUrl}}/v1/service/{{serviceId}}",
+            "description": "Envie apenas os campos que deseja alterar."
+          }
+        },
+        {
+          "name": "Deletar serviço",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/v1/service/{{serviceId}}",
+            "description": "Resposta esperada: 204 No Content."
+          }
+        },
+        {
+          "name": "Listar candidaturas do serviço",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/v1/service/{{serviceId}}/candidatures?status=PENDING",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "service", "{{serviceId}}", "candidatures"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "PENDING",
+                  "description": "PENDING | SELECTED | REJECTED"
+                }
+              ]
+            },
+            "description": "Query opcional: status (PENDING, SELECTED, REJECTED)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Candidatures",
+      "item": [
+        {
+          "name": "Criar candidatura",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serviceId\": \"{{serviceId}}\",\n  \"proposedPrice\": 320.50,\n  \"proposedCompletionDate\": \"2025-04-15T18:00:00.000Z\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/candidatures",
+            "description": "Requer sessão (Login). proposedCompletionDate deve ser data futura (ISO). proposedPrice entre 0.01 e 100000."
+          }
+        },
+        {
+          "name": "Listar minhas candidaturas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/v1/candidatures?status=PENDING",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "candidatures"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "PENDING",
+                  "description": "PENDING | SELECTED | REJECTED"
+                }
+              ]
+            },
+            "description": "Requer sessão. Query opcional: status."
+          }
+        },
+        {
+          "name": "Buscar candidatura por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/candidatures/{{candidatureId}}",
+            "description": "Requer sessão."
+          }
+        },
+        {
+          "name": "Atualizar candidatura (status ou proposta)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SELECTED\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/candidatures/{{candidatureId}}",
+            "description": "Requer sessão. status: SELECTED ou REJECTED. Não misture status com proposedPrice/proposedCompletionDate."
+          }
+        },
+        {
+          "name": "Deletar candidatura",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/v1/candidatures/{{candidatureId}}",
+            "description": "Requer sessão."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Service Address",
+      "item": [
+        {
+          "name": "Criar endereço do serviço",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"country\": \"Brasil\",\n  \"cep\": \"69000000\",\n  \"number\": 100,\n  \"publicPlace\": \"Rua do Serviço\",\n  \"complement\": null,\n  \"district\": \"Centro\",\n  \"city\": \"Manaus\",\n  \"state\": \"AM\",\n  \"serviceId\": \"{{serviceId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/service/address",
+            "description": "Vincula endereço a um Service. state: 2 letras."
+          }
+        },
+        {
+          "name": "Buscar endereço do serviço por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/service/address/{{addressId}}"
+          }
+        },
+        {
+          "name": "Atualizar endereço do serviço",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"country\": \"Brasil\",\n  \"cep\": \"69000100\",\n  \"number\": 200,\n  \"publicPlace\": \"Av. Serviço\",\n  \"complement\": null,\n  \"district\": \"Adrianópolis\",\n  \"city\": \"Manaus\",\n  \"state\": \"AM\",\n  \"serviceId\": \"{{serviceId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/service/address/{{addressId}}"
+          }
+        },
+        {
+          "name": "Deletar endereço do serviço",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/v1/service/address/{{addressId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

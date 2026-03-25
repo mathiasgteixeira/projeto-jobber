@@ -1,0 +1,1 @@
+export { ModalServiceLocation } from './location'

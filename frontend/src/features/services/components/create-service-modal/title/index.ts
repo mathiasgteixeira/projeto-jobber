@@ -1,0 +1,1 @@
+export { ModalServiceTitle } from './title'

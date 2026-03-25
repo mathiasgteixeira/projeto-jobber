@@ -1,0 +1,27 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ProgressIndicator should match snapshot 1`] = `
+<div>
+  <div
+    class="mb-6"
+  >
+    <div
+      class="flex items-center justify-center gap-2 mb-4"
+    >
+      <div
+        class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold bg-primary text-white"
+      >
+        1
+      </div>
+      <div
+        class="h-1 w-16 bg-gray-200"
+      />
+      <div
+        class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold bg-gray-200 text-gray-500"
+      >
+        2
+      </div>
+    </div>
+  </div>
+</div>
+`;

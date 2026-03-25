@@ -1,0 +1,1 @@
+export { ModalServiceAddress } from './address'

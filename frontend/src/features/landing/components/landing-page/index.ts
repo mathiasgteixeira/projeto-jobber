@@ -1,0 +1,6 @@
+export * from './available-services'
+export * from './footer'
+export * from './hero'
+export * from './how-it-works'
+export * from './services'
+export * from './landing-page'

@@ -1,0 +1,1 @@
+export { JobberProposal } from './jobber'

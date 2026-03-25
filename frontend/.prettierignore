@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+build
+coverage
+dist
+*.log
+.env
+.env.local
+.env.production
+.env.development
+package-lock.json
+next-env.d.ts
+CODING_STANDARDS.md

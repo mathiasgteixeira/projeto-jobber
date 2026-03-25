@@ -1,0 +1,1 @@
+export { ModalServiceFooter } from './footer'

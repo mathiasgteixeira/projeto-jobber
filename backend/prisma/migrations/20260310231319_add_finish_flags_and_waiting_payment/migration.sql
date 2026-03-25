@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE `Service` ADD COLUMN `contractorFinishedAt` DATETIME(3) NULL,
+    ADD COLUMN `jobberFinishedAt` DATETIME(3) NULL,
+    MODIFY `status` ENUM('OPEN', 'IN_PROGRESS', 'WAITING_PAYMENT', 'COMPLETED') NOT NULL DEFAULT 'OPEN';

@@ -1,0 +1,29 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`TermsOfUseCheckbox should match snapshot 1`] = `
+<div>
+  <div
+    class="pt-0.5"
+  >
+    <input
+      class="rounded border-gray-300 data-[state=checked]:bg-primary data-[state=checked]:border-primary disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+      disabled=""
+      id="terms"
+      type="checkbox"
+    />
+  </div>
+  <label
+    class="flex-1 text-sm font-normal leading-tight cursor-not-allowed text-gray-400"
+    for="terms"
+  >
+    Li e concordo com os
+     
+    <button
+      class="text-primary hover:underline font-medium inline"
+      type="button"
+    >
+      Termos de Uso e Política de Privacidade
+    </button>
+  </label>
+</div>
+`;

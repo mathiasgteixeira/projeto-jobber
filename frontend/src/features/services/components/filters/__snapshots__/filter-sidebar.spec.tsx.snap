@@ -1,0 +1,330 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`FilterSidebar should match snapshot 1`] = `
+<div>
+  <div
+    class="bg-white rounded-lg border p-6 space-y-6 sticky top-24 h-fit"
+  >
+    <div>
+      <h3
+        class="font-semibold text-lg mb-4"
+      >
+        Filtros
+      </h3>
+    </div>
+    <div
+      class="space-y-2"
+    >
+      <label
+        class="flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
+        data-slot="label"
+      >
+        Tipo de serviço
+      </label>
+      <div
+        data-testid="select"
+      >
+        <div>
+          <span>
+            Selecione
+          </span>
+        </div>
+        <div>
+          <div
+            data-value="all"
+          >
+            Todos
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="space-y-2"
+    >
+      <label
+        class="flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
+        data-slot="label"
+      >
+        Estado
+      </label>
+      <div
+        data-testid="select"
+      >
+        <div>
+          <span>
+            Selecione
+          </span>
+        </div>
+        <div>
+          <div
+            data-value="all"
+          >
+            Todos
+          </div>
+          <div
+            data-value="AC"
+          >
+            Acre
+          </div>
+          <div
+            data-value="AL"
+          >
+            Alagoas
+          </div>
+          <div
+            data-value="AP"
+          >
+            Amapá
+          </div>
+          <div
+            data-value="AM"
+          >
+            Amazonas
+          </div>
+          <div
+            data-value="BA"
+          >
+            Bahia
+          </div>
+          <div
+            data-value="CE"
+          >
+            Ceará
+          </div>
+          <div
+            data-value="DF"
+          >
+            Distrito Federal
+          </div>
+          <div
+            data-value="ES"
+          >
+            Espírito Santo
+          </div>
+          <div
+            data-value="GO"
+          >
+            Goiás
+          </div>
+          <div
+            data-value="MA"
+          >
+            Maranhão
+          </div>
+          <div
+            data-value="MT"
+          >
+            Mato Grosso
+          </div>
+          <div
+            data-value="MS"
+          >
+            Mato Grosso do Sul
+          </div>
+          <div
+            data-value="MG"
+          >
+            Minas Gerais
+          </div>
+          <div
+            data-value="PA"
+          >
+            Pará
+          </div>
+          <div
+            data-value="PB"
+          >
+            Paraíba
+          </div>
+          <div
+            data-value="PR"
+          >
+            Paraná
+          </div>
+          <div
+            data-value="PE"
+          >
+            Pernambuco
+          </div>
+          <div
+            data-value="PI"
+          >
+            Piauí
+          </div>
+          <div
+            data-value="RJ"
+          >
+            Rio de Janeiro
+          </div>
+          <div
+            data-value="RN"
+          >
+            Rio Grande do Norte
+          </div>
+          <div
+            data-value="RS"
+          >
+            Rio Grande do Sul
+          </div>
+          <div
+            data-value="RO"
+          >
+            Rondônia
+          </div>
+          <div
+            data-value="RR"
+          >
+            Roraima
+          </div>
+          <div
+            data-value="SC"
+          >
+            Santa Catarina
+          </div>
+          <div
+            data-value="SP"
+          >
+            São Paulo
+          </div>
+          <div
+            data-value="SE"
+          >
+            Sergipe
+          </div>
+          <div
+            data-value="TO"
+          >
+            Tocantins
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="space-y-2"
+    >
+      <label
+        class="flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
+        data-slot="label"
+      >
+        Prazo de entrega
+      </label>
+      <div
+        data-testid="select"
+      >
+        <div>
+          <span>
+            Selecione
+          </span>
+        </div>
+        <div>
+          <div
+            data-value="all"
+          >
+            Todos
+          </div>
+          <div
+            data-value="1"
+          >
+            Em 1 dia
+          </div>
+          <div
+            data-value="3"
+          >
+            Em 3 dias
+          </div>
+          <div
+            data-value="7"
+          >
+            Em 7 dias
+          </div>
+          <div
+            data-value="15"
+          >
+            Em 15 dias
+          </div>
+          <div
+            data-value="30"
+          >
+            Em 30 dias
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="rounded-lg border border-primary/20 bg-primary/5 px-4 py-3"
+    >
+      <div
+        class="flex items-center justify-between gap-3"
+      >
+        <div
+          class="space-y-1"
+        >
+          <label
+            class="flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50 text-primary"
+            data-slot="label"
+            for="remote-filter-switch"
+          >
+            Apenas remoto
+          </label>
+          <p
+            class="text-xs text-muted-foreground"
+          >
+            Mostra somente serviços que podem ser realizados online.
+          </p>
+        </div>
+        <button
+          aria-pressed="false"
+          data-testid="remote-switch"
+          id="remote-filter-switch"
+          type="button"
+        >
+          switch
+        </button>
+      </div>
+    </div>
+    <div
+      class="space-y-3"
+    >
+      <label
+        class="flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
+        data-slot="label"
+      >
+        Faixa de valor
+      </label>
+      <div
+        class="pt-2"
+      >
+        <input
+          data-testid="slider"
+          type="range"
+          value="1"
+        />
+        <div
+          class="flex items-center justify-between text-sm text-muted-foreground"
+        >
+          <span>
+            R$ 
+            1
+          </span>
+          <span>
+            R$ 
+            5000
+          </span>
+        </div>
+      </div>
+    </div>
+    <button
+      class="cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive text-primary-foreground h-9 px-4 py-2 has-[>svg]:px-3 w-full bg-primary hover:bg-primary/90"
+      data-slot="button"
+    >
+      Aplicar filtros
+    </button>
+    <button
+      class="cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive border border-border bg-muted/80 text-foreground hover:bg-accent hover:text-accent-foreground hover:border-accent h-9 px-4 py-2 has-[>svg]:px-3 w-full"
+      data-slot="button"
+    >
+      Limpar filtros
+    </button>
+  </div>
+</div>
+`;

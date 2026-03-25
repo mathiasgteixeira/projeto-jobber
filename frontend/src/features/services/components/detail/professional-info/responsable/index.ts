@@ -1,0 +1,1 @@
+export { ProfessionalResponsable } from './responsable'

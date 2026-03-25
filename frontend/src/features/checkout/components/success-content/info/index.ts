@@ -1,0 +1,1 @@
+export { CheckoutSuccessPageContentInfo } from './info'

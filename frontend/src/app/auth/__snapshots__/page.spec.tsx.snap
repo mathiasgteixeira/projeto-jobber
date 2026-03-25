@@ -1,0 +1,93 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`AuthPage should match snapshot 1`] = `
+<div>
+  <div
+    class="min-h-screen bg-background flex items-center justify-center px-4 py-8"
+  >
+    <div
+      class="w-full max-w-md"
+    >
+      <div
+        class="text-center mb-8 animate-in fade-in slide-in-from-top duration-500"
+      >
+        <div
+          class="flex justify-center mb-4"
+        >
+          <div
+            data-testid="JobberLogoComponent"
+          >
+             jobber logo! 
+          </div>
+        </div>
+        <p
+          class="text-muted-foreground text-center mt-5"
+        >
+          Acesse sua conta ou crie uma nova para contratar ou trabalhar
+        </p>
+      </div>
+      <div
+        class="bg-white rounded-2xl shadow-lg p-6 animate-in fade-in slide-in-from-bottom duration-500"
+      >
+        <div
+          class="flex flex-col gap-2"
+          data-orientation="horizontal"
+          data-slot="tabs"
+          dir="ltr"
+        >
+          <div
+            aria-orientation="horizontal"
+            class="bg-muted text-muted-foreground h-9 items-center justify-center rounded-xl p-0.75 grid w-full grid-cols-2 mb-6"
+            data-orientation="horizontal"
+            data-slot="tabs-list"
+            role="tablist"
+            style="outline: none;"
+            tabindex="0"
+          >
+            <button
+              aria-controls="radix-_r_0_-content-login"
+              aria-selected="true"
+              class="data-[state=active]:bg-card dark:data-[state=active]:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 text-foreground dark:text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-xl border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+              data-orientation="horizontal"
+              data-radix-collection-item=""
+              data-slot="tabs-trigger"
+              data-state="active"
+              id="radix-_r_0_-trigger-login"
+              role="tab"
+              tabindex="-1"
+              type="button"
+            >
+               Entrar 
+            </button>
+            <button
+              aria-controls="radix-_r_0_-content-register"
+              aria-selected="false"
+              class="data-[state=active]:bg-card dark:data-[state=active]:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 text-foreground dark:text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-xl border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+              data-orientation="horizontal"
+              data-radix-collection-item=""
+              data-slot="tabs-trigger"
+              data-state="inactive"
+              id="radix-_r_0_-trigger-register"
+              role="tab"
+              tabindex="-1"
+              type="button"
+            >
+               Criar conta 
+            </button>
+          </div>
+          <div
+            data-testid="LoginTabComponent"
+          >
+            login tab!
+          </div>
+          <div
+            data-testid="RegisterTabComponent"
+          >
+            register tab!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
