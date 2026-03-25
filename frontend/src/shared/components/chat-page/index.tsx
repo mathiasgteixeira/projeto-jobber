@@ -10,6 +10,7 @@ import { socket } from '@/shared/lib/socket'
 import { playMessageReceivedSound } from '@/shared/lib/sounds'
 import { useAuthContext } from '@/features/auth'
 import { StatusType } from '@/features/services/enums'
+import { BASE_URL } from '@/shared/lib/api/constants'
 
 // Definição do tipo para o Frontend
 export type ChatType = {
@@ -93,7 +94,7 @@ export function ChatPage() {
       if (!user) return
       try {
         const response = await fetch(
-          'http://localhost:4444/v1/service/user/me',
+          `${BASE_URL}//v1/service/user/me`,
           {
             method: 'GET',
             credentials: 'include',
@@ -204,7 +205,7 @@ export function ChatPage() {
 
     let cancelled = false
 
-    fetch(`http://localhost:4444/v1/service/${selectedChatId}/chat`, {
+    fetch(`${BASE_URL}/v1/service/${selectedChatId}/chat`, {
       credentials: 'include'
     })
       .then((res) => res.json())

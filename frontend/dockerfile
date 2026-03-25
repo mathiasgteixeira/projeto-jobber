@@ -49,10 +49,3 @@ EXPOSE 3000
 ENV PORT=3000
 
 CMD HOSTNAME="0.0.0.0" node server.js
-
-
-FROM deps AS development
-WORKDIR /app
-ENV NODE_ENV=development
-
-CMD ["npm", "run", "dev"]

@@ -17,6 +17,7 @@ import { socket } from '@/shared/lib/socket'
 import { useAuthContext } from '@/features/auth'
 import type { Service } from '@/features/services/types'
 import { StatusType } from '@/features/services/enums'
+import { BASE_URL } from '@/shared/lib/api/constants'
 
 type ChatType = {
   id: string
@@ -78,7 +79,7 @@ export function ChatDropdown() {
   const loadChats = useCallback(async () => {
     if (!user?.id) return
     try {
-      const response = await fetch('http://localhost:4444/v1/service/user/me', {
+      const response = await fetch(`${BASE_URL}/v1/service/user/me`, {
         method: 'GET',
         credentials: 'include'
       })
@@ -98,7 +99,7 @@ export function ChatDropdown() {
       if (!user?.id) return
       try {
         const response = await fetch(
-          'http://localhost:4444/v1/service/user/me',
+          `${BASE_URL}/v1/service/user/me`,
           {
             method: 'GET',
             credentials: 'include'

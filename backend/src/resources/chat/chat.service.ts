@@ -17,7 +17,10 @@ async function validateChatAccess(serviceId: string, userId: string) {
     throw new EntityNotFoundError('Service');
   }
 
-  const allowedStatuses = [StatusType.IN_PROGRESS, StatusType.WAITING_APPROVAL];
+  const allowedStatuses: StatusType[] = [
+    StatusType.IN_PROGRESS,
+    StatusType.WAITING_APPROVAL
+    ];
 
   if (!allowedStatuses.includes(service.status)) {
     throw new ForbiddenError(

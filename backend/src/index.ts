@@ -24,6 +24,7 @@ dotenv.config();
 const PORT = process.env.PORT ?? 4444;
 
 const app = express();
+app.set('trust proxy', 1);
 app.set('query parser', 'extended');
 
 app.use(express.json());
@@ -34,14 +35,19 @@ app.use(
     credentials: true,
   })
 );
+
+const isProduction = process.env.NODE_ENV === 'production';
+
 app.use(
   session({
     secret: env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
+    proxy: isProduction,
     cookie: {
-      secure: false,
+      secure: isProduction,
       httpOnly: true,
+      sameSite: isProduction ? 'none' : 'lax',
       maxAge: 1000 * 60 * 60 * 24,
     },
   })

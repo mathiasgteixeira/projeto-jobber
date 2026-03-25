@@ -32,10 +32,10 @@ async function main() {
   const reviewTags = await prisma.reviewTag.findMany();
   console.log(`✅ Review tags ready (${reviewTags.length})`);
 
-  if (env === 'production') {
-    console.log('🚫 Production environment detected — skipping dev seed');
-    return;
-  }
+  //if (env === 'production') {
+    //console.log('🚫 Production environment detected — skipping dev seed');
+    //return;
+  //}
 
   const { ArithmeticRatingStrategy } = await import('./strategy');
 

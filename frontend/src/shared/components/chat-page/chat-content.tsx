@@ -8,6 +8,7 @@ import { socket } from '@/shared/lib/socket'
 import { playMessageSentSound } from '@/shared/lib/sounds'
 import type { UserType } from '@/features/auth'
 import { MessageType, ChatType } from './index'
+import { BASE_URL } from '@/shared/lib/api/constants'
 
 type ChatContentProps = {
   activeChat: ChatType
@@ -47,7 +48,7 @@ export function ChatContent({
 
     try {
       const response = await fetch(
-        `http://localhost:4444/v1/service/${activeChat.id}/chat`,
+        `${BASE_URL}/v1/service/${activeChat.id}/chat`,
         {
           method: 'POST',
           credentials: 'include',
