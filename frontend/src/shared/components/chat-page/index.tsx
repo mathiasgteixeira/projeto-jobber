@@ -94,7 +94,7 @@ export function ChatPage() {
       if (!user) return
       try {
         const response = await fetch(
-          `${BASE_URL}//v1/service/user/me`,
+          `${BASE_URL}/v1/service/user/me`,
           {
             method: 'GET',
             credentials: 'include',
